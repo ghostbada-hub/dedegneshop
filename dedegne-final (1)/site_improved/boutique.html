@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Boutique DéDégné — Achetez robes, ensembles et pagnes africains en ligne. Livraison à Lomé et commande sur mesure disponible.">
+<meta name="keywords" content="couture africaine Lomé, robe sur mesure Togo, pagne kente, couturière Lomé, tenue mariage africain, DéDégné, mode africaine Togo">
+<meta name="author" content="DéDégné">
+<meta property="og:title" content="Boutique — DéDégné | Mode Africaine Lomé">
+<meta property="og:description" content="Boutique DéDégné — Achetez robes, ensembles et pagnes africains en ligne. Livraison à Lomé et commande sur mesure disponible.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<title>Boutique — DéDégné | Mode Africaine Lomé</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* LIGHTBOX */
+.lightbox{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:2rem;}
+.lightbox.active{display:flex;}
+.lightbox-img{max-height:70vh;max-width:90vw;object-fit:contain;border:1px solid rgba(201,168,76,0.2);}
+.lightbox-info{text-align:center;margin-top:1.5rem;}
+.lightbox-name{font-family:'Cinzel',serif;color:var(--gold);font-size:1.4rem;margin-bottom:0.5rem;}
+.lightbox-price{color:var(--cream);font-size:1.2rem;margin-bottom:1.5rem;}
+.lightbox-options{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem;}
+.lightbox-select{background:var(--charcoal);border:1px solid rgba(201,168,76,0.4);color:var(--cream);padding:0.6rem 1.2rem;font-family:'Raleway',sans-serif;font-size:0.85rem;cursor:pointer;}
+.lightbox-select:focus{outline:none;border-color:var(--gold);}
+.lightbox-qty{display:flex;align-items:center;gap:1rem;justify-content:center;margin-bottom:1.5rem;}
+.qty-ctrl{background:transparent;border:1px solid rgba(201,168,76,0.4);color:var(--gold);width:36px;height:36px;font-size:1.2rem;cursor:pointer;transition:all 0.2s;}
+.qty-ctrl:hover{background:var(--gold);color:var(--black);}
+.qty-val{color:var(--cream);font-size:1.1rem;min-width:30px;text-align:center;}
+.lightbox-add{padding:1rem 3rem;background:var(--gold);color:var(--black);border:none;font-size:0.85rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;cursor:pointer;transition:all 0.3s;}
+.lightbox-add:hover{background:var(--gold-light);}
+.lightbox-close{position:fixed;top:1.5rem;right:2rem;background:transparent;border:1px solid rgba(201,168,76,0.3);color:var(--gold);width:44px;height:44px;font-size:1.5rem;cursor:pointer;transition:all 0.3s;z-index:10000;}
+.lightbox-close:hover{background:var(--gold);color:var(--black);}
+
+/* PRODUCT CARD hover zoom cursor */
+.product-image{cursor:zoom-in;}
+.product-image img{transition:transform 0.5s ease;}
+.product-card:hover .product-image img{transform:scale(1.05);}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="index.html" class="logo"><img src="logo.png" alt="DéDégné" class="logo-img"></a>
+  <button class="mobile-menu-btn" id="menuBtn" onclick="toggleMobileMenu()" aria-label="Menu"><span></span><span></span><span></span></button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Accueil</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="boutique.html" class="active">Boutique</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">À Propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">Panier <span class="cart-count">0</span></button>
+    <button class="admin-btn" onclick="adminLogin()">Admin</button>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay" onclick="closeMobileMenu()"></div>
+
+<a href="https://wa.me/93264411" target="_blank" class="whatsapp-btn">
+  <svg viewBox="0 0 32 32"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.828.737 5.482 2.023 7.781L0 32l8.438-2.016A15.915 15.915 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333c-2.547 0-4.957-.715-7.021-1.953l-.5-.302-5.188 1.239 1.25-4.896-.334-.521A13.258 13.258 0 012.667 16c0-7.364 5.969-13.333 13.333-13.333S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.302-9.698c-.396-.198-2.354-1.156-2.719-1.292-.365-.135-.63-.198-.896.198-.266.396-1.031 1.292-1.266 1.558-.234.266-.469.302-.865.104-.396-.198-1.677-.615-3.198-1.969-1.177-1.052-1.974-2.354-2.208-2.75-.234-.396-.026-.609.177-.802.177-.177.396-.469.594-.698.198-.234.266-.396.396-.661.135-.266.073-.5-.026-.698-.104-.198-.896-2.156-1.229-2.953-.323-.781-.656-.677-.896-.677-.234 0-.5-.026-.766-.026s-.698.104-1.063.5c-.365.396-1.396 1.365-1.396 3.323s1.427 3.854 1.625 4.115c.198.266 2.813 4.302 6.823 6.031.953.411 1.698.656 2.281.844.958.302 1.833.26 2.521.156.771-.115 2.354-.958 2.688-1.885.333-.927.333-1.719.234-1.885-.104-.177-.365-.281-.766-.479z"/></svg>
+</a>
+
+<div class="page-header">
+  <h1 class="section-title">Boutique</h1>
+  <p class="section-subtitle">Collection Exclusive</p>
+</div>
+
+<section class="shop-section">
+  <div class="container">
+    <div class="filter-section">
+      <button class="filter-btn active" onclick="filterProducts('all',this)">Tout</button>
+      <button class="filter-btn" onclick="filterProducts('pagne',this)">🧵 Pagnes & Tissus</button>
+      <button class="filter-btn" onclick="filterProducts('robe',this)">👗 Robes</button>
+      <button class="filter-btn" onclick="filterProducts('ensemble',this)">👔 Ensembles</button>
+      <button class="filter-btn" onclick="filterProducts('accessoire',this)">💍 Accessoires</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">×</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="">
+  <div class="lightbox-info">
+    <div class="lightbox-name" id="lightboxName"></div>
+    <div class="lightbox-price" id="lightboxPrice"></div>
+    <div class="lightbox-options">
+      <select class="lightbox-select" id="lightboxSize">
+        <option value="">Taille</option>
+        <option>XS</option><option>S</option><option>M</option>
+        <option>L</option><option>XL</option><option>XXL</option>
+        <option>Sur Mesure</option>
+      </select>
+    </div>
+    <div class="lightbox-qty">
+      <button class="qty-ctrl" onclick="changeQty(-1)">−</button>
+      <span class="qty-val" id="lightboxQty">1</span>
+      <button class="qty-ctrl" onclick="changeQty(1)">+</button>
+    </div>
+    <button class="lightbox-add" onclick="addFromLightbox()">🛒 Ajouter au Panier</button>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="logo.png" alt="DéDégné" class="logo-img"></a>
+    <div class="footer-links">
+      <a href="galerie.html">Galerie</a><a href="boutique.html">Boutique</a>
+      <a href="services.html">Services</a><a href="portfolio.html">Portfolio</a>
+      <a href="about.html">À Propos</a><a href="contact.html">Contact</a>
+    </div>
+    <p>© 2026 DEDEGNE — Haute Couture Africaine | Lomé, Togo</p>
+  </div>
+</footer>
+
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeCart()">×</button>
+    <h2 style="color:var(--gold);text-align:center;margin-bottom:2rem;">Votre Panier</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: 0 CFA</div>
+    <button class="checkout-btn" onclick="checkout()">🛒 Commander via WhatsApp</button>
+  </div>
+</div>
+<div class="notification" id="notification"></div>
+
+<script src="app.js"></script>
+<script>
+let currentLightboxProduct = null;
+let lightboxQty = 1;
+
+function openLightbox(productId){
+  const p = productsData.find(x=>x.id===productId);
+  if(!p) return;
+  currentLightboxProduct = p;
+  lightboxQty = 1;
+  document.getElementById('lightboxImg').src = p.img;
+  document.getElementById('lightboxImg').alt = p.name;
+  document.getElementById('lightboxName').textContent = p.name;
+  document.getElementById('lightboxPrice').textContent = p.price.toLocaleString() + ' CFA';
+  document.getElementById('lightboxQty').textContent = 1;
+  document.getElementById('lightboxSize').value = '';
+  document.getElementById('lightbox').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+function changeQty(d){
+  lightboxQty = Math.max(1, lightboxQty + d);
+  document.getElementById('lightboxQty').textContent = lightboxQty;
+}
+
+function addFromLightbox(){
+  if(!currentLightboxProduct) return;
+  const size = document.getElementById('lightboxSize').value;
+  for(let i=0;i<lightboxQty;i++) addToCart(currentLightboxProduct.id, size);
+  closeLightbox();
+}
+
+// Override addToCart to support size
+const _origAdd = addToCart;
+function addToCart(productId, size=''){
+  const product = productsData.find(p=>p.id===productId);
+  if(!product) return;
+  const key = productId + (size ? '-'+size : '');
+  const existing = cart.find(i=>i._key===key);
+  if(existing){ existing.qty++; }
+  else { cart.push({...product, qty:1, size:size, _key:key}); }
+  saveCartToStorage(); updateCartCount();
+  showNotif('✓ Produit ajouté au panier !');
+}
+
+function renderProducts(list){
+  document.getElementById('productsGrid').innerHTML = list.map(p=>`
+    <div class="product-card">
+      <div class="product-image" onclick="openLightbox(${p.id})">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.parentElement.style.background='var(--charcoal)'">
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.category==='pagne'?'🧵 Pagne & Tissu':p.category==='robe'?'👗 Robe':p.category==='ensemble'?'👔 Ensemble':p.category}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">${p.price.toLocaleString()} CFA</div>
+        <button class="add-to-cart-btn" onclick="openLightbox(${p.id})">🛒 Ajouter au Panier</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(cat, btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat==='all'?productsData:productsData.filter(p=>p.category===cat));
+}
+
+document.addEventListener('DOMContentLoaded',()=>renderProducts(productsData));
+
+// Close lightbox on background click
+document.getElementById('lightbox').addEventListener('click',function(e){
+  if(e.target===this) closeLightbox();
+});
+</script>
+</body>
+</html>

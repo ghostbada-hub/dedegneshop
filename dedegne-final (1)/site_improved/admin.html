@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administration — DEDEGNE</title>
+<link rel="stylesheet" href="style.css">
+<style>
+#adminGate{
+  position:fixed;inset:0;
+  background:var(--dark);
+  z-index:9999;
+  display:flex;align-items:center;justify-content:center;
+}
+.gate-box{
+  background:var(--charcoal);
+  border:1px solid var(--gold);
+  padding:3rem;
+  text-align:center;
+  max-width:400px;width:100%;
+}
+.gate-box h2{font-family:'Cinzel',serif;color:var(--gold);margin-bottom:2rem;letter-spacing:0.1em;}
+.gate-box input{
+  width:100%;padding:0.8rem;margin-bottom:1.5rem;
+  background:var(--dark);border:1px solid rgba(201,168,76,0.3);
+  color:var(--cream);font-family:'Raleway',sans-serif;font-size:1rem;
+  text-align:center;letter-spacing:0.2em;
+}
+.gate-box input:focus{outline:none;border-color:var(--gold);}
+.gate-error{color:var(--accent-pink);font-size:0.85rem;margin-bottom:1rem;display:none;}
+</style>
+</head>
+<body>
+
+<!-- Gate de connexion -->
+<div id="adminGate">
+  <div class="gate-box">
+    <h2>ACCÈS ADMIN</h2>
+    <p style="color:var(--gray);margin-bottom:2rem;font-size:0.85rem;letter-spacing:0.1em;">DEDEGNE — Panneau d'Administration</p>
+    <input type="password" id="gateInput" placeholder="Mot de passe" onkeydown="if(event.key==='Enter')checkGate()">
+    <p class="gate-error" id="gateError">Mot de passe incorrect</p>
+    <button class="submit-btn" onclick="checkGate()">Accéder</button>
+    <br><br>
+    <a href="index.html" style="color:var(--gray);font-size:0.8rem;text-decoration:none;">← Retour au site</a>
+  </div>
+</div>
+
+<nav id="navbar" style="display:none;">
+  <a href="index.html" class="logo">DEDE<span>GNE</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">← Retour au Site</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="admin-btn" onclick="logout()">Déconnexion</button>
+  </div>
+</nav>
+<div class="nav-overlay" id="navOverlay" onclick="closeMobileMenu()"></div>
+
+<div id="adminContent" style="display:none;">
+  <section class="admin-panel">
+    <div class="container">
+      <h2 class="section-title">Panneau d'Administration</h2>
+
+      <div class="admin-grid">
+        <!-- Produits -->
+        <div class="admin-section">
+          <h3>Produits <button class="add-btn" onclick="openAddProductModal()">+ Ajouter</button></h3>
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Prix</th><th>Stock</th><th>Actions</th></tr></thead>
+            <tbody id="productsTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Services -->
+        <div class="admin-section">
+          <h3>Services <button class="add-btn" onclick="openAddServiceModal()">+ Ajouter</button></h3>
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Service</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody id="servicesTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Portfolio -->
+        <div class="admin-section">
+          <h3>Portfolio <button class="add-btn" onclick="openAddPortfolioModal()">+ Ajouter</button></h3>
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Titre</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody id="portfolioTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Commandes -->
+        <div class="admin-section">
+          <h3>Commandes</h3>
+          <table class="admin-table">
+            <thead><tr><th>ID</th><th>Client</th><th>Total</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="ordersTable"></tbody>
+          </table>
+        </div>
+
+        <!-- Messages -->
+        <div class="admin-section">
+          <h3>Messages</h3>
+          <table class="admin-table">
+            <thead><tr><th>Nom</th><th>Email</th><th>Sujet</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead>
+            <tbody id="messagesTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- Modal Produit -->
+<div class="modal" id="addProductModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeAddProductModal()">×</button>
+    <h2 id="productModalTitle" style="color:var(--gold);text-align:center;margin-bottom:2rem;">Ajouter Produit</h2>
+    <form class="admin-form" onsubmit="saveProduct(event)">
+      <div class="form-group"><label>Nom du produit</label><input type="text" id="productName" required></div>
+      <div class="form-group">
+        <label>Catégorie</label>
+        <select id="productCategory" style="width:100%;padding:0.8rem;background:var(--dark);border:1px solid rgba(201,168,76,0.3);color:var(--cream);">
+          <option value="pagne">Pagne</option><option value="robe">Robe</option>
+          <option value="ensemble">Ensemble</option><option value="accessoire">Accessoire</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Description</label><textarea id="productDesc" required></textarea></div>
+      <div class="form-group"><label>Prix (CFA)</label><input type="number" id="productPrice" required></div>
+      <div class="form-group"><label>Stock</label><input type="number" id="productStock" required></div>
+      <button type="submit" class="submit-btn">Enregistrer</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Service -->
+<div class="modal" id="addServiceModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeAddServiceModal()">×</button>
+    <h2 style="color:var(--gold);text-align:center;margin-bottom:2rem;">Ajouter Service</h2>
+    <form class="admin-form" onsubmit="saveService(event)">
+      <div class="form-group"><label>Nom du service</label><input type="text" id="serviceName" required></div>
+      <div class="form-group"><label>Description</label><textarea id="serviceDesc" required></textarea></div>
+      <div class="form-group"><label>Icône (emoji)</label><input type="text" id="serviceIcon" value="✨" required></div>
+      <button type="submit" class="submit-btn">Enregistrer</button>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Portfolio -->
+<div class="modal" id="addPortfolioModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeAddPortfolioModal()">×</button>
+    <h2 style="color:var(--gold);text-align:center;margin-bottom:2rem;">Ajouter au Portfolio</h2>
+    <form class="admin-form" onsubmit="savePortfolio(event)">
+      <div class="form-group"><label>Titre</label><input type="text" id="portfolioTitle" required></div>
+      <div class="form-group"><label>Description</label><textarea id="portfolioDesc" required></textarea></div>
+      <button type="submit" class="submit-btn">Enregistrer</button>
+    </form>
+  </div>
+</div>
+
+<div class="notification" id="notification"></div>
+
+<script src="app.js"></script>
+<script>
+// ===== GATE =====
+function checkGate(){
+  const pwd = document.getElementById('gateInput').value;
+  if(pwd === 'GHOSTBADA'){
+    document.getElementById('adminGate').style.display='none';
+    document.getElementById('navbar').style.display='flex';
+    document.getElementById('adminContent').style.display='block';
+    loadAdmin();
+  } else {
+    document.getElementById('gateError').style.display='block';
+    document.getElementById('gateInput').value='';
+  }
+}
+
+function logout(){window.location.href='index.html';}
+
+// ===== LOAD ADMIN =====
+function loadAdmin(){
+  displayAdminProducts();
+  displayAdminServices();
+  displayAdminPortfolio();
+  displayAdminOrders();
+  displayAdminMessages();
+}
+
+// ===== PRODUITS ADMIN =====
+function displayAdminProducts(){
+  document.getElementById('productsTable').innerHTML = productsData.map(p=>`
+    <tr>
+      <td>${p.id}</td><td>${p.name}</td><td>${p.category}</td>
+      <td>${p.price.toLocaleString()} CFA</td><td>${p.stock}</td>
+      <td>
+        <button class="action-btn edit" onclick="editProduct(${p.id})">Éditer</button>
+        <button class="action-btn delete" onclick="deleteProduct(${p.id})">Supprimer</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+let editingProductId=null;
+function openAddProductModal(){
+  editingProductId=null;
+  document.getElementById('productModalTitle').textContent='Ajouter Produit';
+  document.getElementById('productName').value='';
+  document.getElementById('productCategory').value='pagne';
+  document.getElementById('productDesc').value='';
+  document.getElementById('productPrice').value='';
+  document.getElementById('productStock').value='';
+  document.getElementById('addProductModal').classList.add('active');
+}
+function closeAddProductModal(){document.getElementById('addProductModal').classList.remove('active');editingProductId=null;}
+function editProduct(id){
+  const p=productsData.find(p=>p.id===id);if(!p)return;
+  editingProductId=id;
+  document.getElementById('productModalTitle').textContent='Éditer Produit';
+  document.getElementById('productName').value=p.name;
+  document.getElementById('productCategory').value=p.category;
+  document.getElementById('productDesc').value=p.desc;
+  document.getElementById('productPrice').value=p.price;
+  document.getElementById('productStock').value=p.stock;
+  document.getElementById('addProductModal').classList.add('active');
+}
+function saveProduct(event){
+  event.preventDefault();
+  const name=document.getElementById('productName').value;
+  const category=document.getElementById('productCategory').value;
+  const desc=document.getElementById('productDesc').value;
+  const price=parseInt(document.getElementById('productPrice').value);
+  const stock=parseInt(document.getElementById('productStock').value);
+  if(editingProductId){
+    const p=productsData.find(p=>p.id===editingProductId);
+    p.name=name;p.category=category;p.desc=desc;p.price=price;p.stock=stock;
+  } else {
+    const newId=Math.max(...productsData.map(p=>p.id),0)+1;
+    productsData.push({id:newId,name,category,desc,price,stock,img:'__.jpg'});
+  }
+  saveProductsToStorage();displayAdminProducts();closeAddProductModal();showNotif('Produit enregistré !');
+}
+function deleteProduct(id){
+  if(confirm('Confirmer la suppression ?')){
+    productsData=productsData.filter(p=>p.id!==id);
+    saveProductsToStorage();displayAdminProducts();showNotif('Produit supprimé !');
+  }
+}
+
+// ===== SERVICES ADMIN =====
+function displayAdminServices(){
+  document.getElementById('servicesTable').innerHTML = servicesData.map(s=>`
+    <tr>
+      <td>${s.id}</td><td>${s.icon} ${s.name}</td><td>${s.desc}</td>
+      <td>
+        <button class="action-btn edit" onclick="editService(${s.id})">Éditer</button>
+        <button class="action-btn delete" onclick="deleteService(${s.id})">Supprimer</button>
+      </td>
+    </tr>
+  `).join('');
+}
+function openAddServiceModal(){
+  document.getElementById('serviceName').value='';
+  document.getElementById('serviceDesc').value='';
+  document.getElementById('serviceIcon').value='✨';
+  document.getElementById('addServiceModal').classList.add('active');
+}
+function closeAddServiceModal(){document.getElementById('addServiceModal').classList.remove('active');}
+function saveService(event){
+  event.preventDefault();
+  const name=document.getElementById('serviceName').value;
+  const desc=document.getElementById('serviceDesc').value;
+  const icon=document.getElementById('serviceIcon').value;
+  const newId=Math.max(...servicesData.map(s=>s.id),0)+1;
+  servicesData.push({id:newId,name,desc,icon});
+  saveServicesToStorage();displayAdminServices();closeAddServiceModal();showNotif('Service ajouté !');
+}
+function editService(id){
+  const s=servicesData.find(s=>s.id===id);if(!s)return;
+  if(confirm('Modifier ce service ?')){
+    const newName=prompt('Nouveau nom:',s.name);
+    if(newName){s.name=newName;saveServicesToStorage();displayAdminServices();showNotif('Service modifié !');}
+  }
+}
+function deleteService(id){
+  if(confirm('Supprimer ce service ?')){
+    servicesData=servicesData.filter(s=>s.id!==id);
+    saveServicesToStorage();displayAdminServices();showNotif('Service supprimé !');
+  }
+}
+
+// ===== PORTFOLIO ADMIN =====
+function displayAdminPortfolio(){
+  document.getElementById('portfolioTable').innerHTML = portfolioData.map(p=>`
+    <tr>
+      <td>${p.id}</td><td>${p.title}</td><td>${p.desc}</td>
+      <td><button class="action-btn delete" onclick="deletePortfolio(${p.id})">Supprimer</button></td>
+    </tr>
+  `).join('');
+}
+function openAddPortfolioModal(){
+  document.getElementById('portfolioTitle').value='';
+  document.getElementById('portfolioDesc').value='';
+  document.getElementById('addPortfolioModal').classList.add('active');
+}
+function closeAddPortfolioModal(){document.getElementById('addPortfolioModal').classList.remove('active');}
+function savePortfolio(event){
+  event.preventDefault();
+  const title=document.getElementById('portfolioTitle').value;
+  const desc=document.getElementById('portfolioDesc').value;
+  const newId=Math.max(...portfolioData.map(p=>p.id),0)+1;
+  portfolioData.push({id:newId,title,desc,img:'__.jpg'});
+  savePortfolioToStorage();displayAdminPortfolio();closeAddPortfolioModal();showNotif('Projet ajouté !');
+}
+function deletePortfolio(id){
+  if(confirm('Supprimer ce projet ?')){
+    portfolioData=portfolioData.filter(p=>p.id!==id);
+    savePortfolioToStorage();displayAdminPortfolio();showNotif('Projet supprimé !');
+  }
+}
+
+// ===== COMMANDES ADMIN =====
+function displayAdminOrders(){
+  const tbody=document.getElementById('ordersTable');
+  if(orders.length===0){tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--gray);">Aucune commande</td></tr>';return;}
+  tbody.innerHTML=orders.map(o=>`
+    <tr>
+      <td>${o.id}</td><td>${o.customer}</td>
+      <td>${o.total.toLocaleString()} CFA</td><td>${o.date}</td>
+      <td><button class="action-btn edit" onclick="showOrderDetails('${o.id}')">Voir</button></td>
+    </tr>
+  `).join('');
+}
+function showOrderDetails(id){
+  const o=orders.find(o=>o.id===id);if(!o)return;
+  alert(`Commande: ${o.id}\nClient: ${o.customer}\nEmail: ${o.email}\nTotal: ${o.total.toLocaleString()} CFA\n\nArticles:\n${o.items.map(i=>`${i.name} x${i.qty}`).join('\n')}`);
+}
+
+// ===== MESSAGES ADMIN =====
+function displayAdminMessages(){
+  const tbody=document.getElementById('messagesTable');
+  if(messages.length===0){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--gray);">Aucun message</td></tr>';return;}
+  tbody.innerHTML=messages.map((m,i)=>`
+    <tr>
+      <td>${m.name}</td><td>${m.email}</td><td>${m.subject}</td>
+      <td>${m.message.substring(0,30)}...</td><td>${m.date}</td>
+      <td><button class="action-btn delete" onclick="deleteMessage(${i})">Supprimer</button></td>
+    </tr>
+  `).join('');
+}
+function deleteMessage(i){
+  if(confirm('Supprimer ce message ?')){
+    messages.splice(i,1);
+    localStorage.setItem('messages',JSON.stringify(messages));
+    displayAdminMessages();showNotif('Message supprimé !');
+  }
+}
+</script>
+</body>
+</html>

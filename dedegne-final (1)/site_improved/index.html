@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DéDégné — Atelier de haute couture africaine à Lomé, Togo. Robes sur mesure, pagnes, ensembles traditionnels et modernes. Commandez via WhatsApp.">
+<meta name="keywords" content="couture africaine Lomé, robe sur mesure Togo, pagne kente, couturière Lomé, tenue mariage africain, DéDégné, mode africaine Togo">
+<meta name="author" content="DéDégné">
+<meta property="og:title" content="DéDégné — Haute Couture Africaine | Lomé, Togo">
+<meta property="og:description" content="DéDégné — Atelier de haute couture africaine à Lomé, Togo. Robes sur mesure, pagnes, ensembles traditionnels et modernes. Commandez via WhatsApp.">
+<meta property="og:image" content="logo.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0a0a0a">
+<title>DéDégné — Haute Couture Africaine | Lomé, Togo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero{height:100vh;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.hero-slides{position:absolute;inset:0;z-index:0;}
+.hero-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.5s ease;}
+.hero-slide.active{opacity:1;}
+.hero-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,0.75) 0%,rgba(0,0,0,0.4) 50%,rgba(0,0,0,0.65) 100%);}
+.hero-slide-1{background-image:url('Royal_African_Wedding_Gown___Gold___Black_African_Couture_Dress.jpg');}
+.hero-slide-2{background-image:url('Stunning_Shweshwe_Design.jpg');}
+.hero-slide-3{background-image:url('elegant_African_party_dress__1_.jpg');}
+.hero-slide-4{background-image:url('téléchargement__4_.jpg');}
+.hero-slide-5{background-image:url('téléchargement__5_.jpg');}
+.hero-content{text-align:center;z-index:10;padding:0 1.5rem;position:relative;width:100%;}
+.hero-eyebrow{font-size:0.7rem;letter-spacing:0.4em;color:var(--gold);text-transform:uppercase;margin-bottom:1.5rem;animation:fadeInDown 0.8s ease both;}
+.hero-eyebrow span{display:inline-block;border:1px solid rgba(201,168,76,0.4);padding:0.4rem 1.2rem;}
+.hero h1{font-family:'Cinzel',serif;font-size:8rem;font-weight:900;letter-spacing:0.25em;color:var(--gold);text-shadow:0 0 60px rgba(201,168,76,0.4),0 4px 30px rgba(0,0,0,0.8);margin-bottom:0.3rem;animation:fadeInDown 1s ease 0.15s both;line-height:1;}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:300;font-style:italic;color:var(--cream);letter-spacing:0.12em;margin-bottom:2.5rem;animation:fadeInUp 1s ease 0.3s both;opacity:0.9;}
+.hero-divider{width:60px;height:1px;background:var(--gold);margin:0 auto 1.8rem;animation:scaleIn 1s ease 0.4s both;}
+.hero-actions{display:flex;gap:1.2rem;justify-content:center;flex-wrap:wrap;animation:fadeInUp 1s ease 0.5s both;}
+.hero-btn-primary{display:inline-block;padding:1rem 2.8rem;background:var(--gold);color:var(--black);text-decoration:none;font-size:0.78rem;letter-spacing:0.22em;text-transform:uppercase;transition:all 0.4s;font-weight:700;}
+.hero-btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(201,168,76,0.4);}
+.hero-btn-secondary{display:inline-block;padding:1rem 2.8rem;border:1px solid rgba(201,168,76,0.7);color:var(--cream);text-decoration:none;font-size:0.78rem;letter-spacing:0.22em;text-transform:uppercase;transition:all 0.4s;}
+.hero-btn-secondary:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px);}
+.hero-indicators{position:absolute;bottom:4.5rem;left:50%;transform:translateX(-50%);display:flex;gap:0.7rem;z-index:10;}
+.hero-indicator{width:28px;height:2px;background:rgba(255,255,255,0.3);cursor:pointer;transition:all 0.3s;}
+.hero-indicator.active{background:var(--gold);width:46px;}
+.hero-scroll{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.4rem;color:var(--gold);font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;animation:fadeInUp 1s ease 0.8s both;z-index:10;}
+.scroll-line{width:1px;height:36px;background:var(--gold);opacity:0.6;animation:scrollPulse 2s infinite;}
+
+/* ── MARQUEE ── */
+.marquee-band{background:var(--gold);padding:0.75rem 0;overflow:hidden;}
+.marquee-track{display:flex;gap:3rem;white-space:nowrap;animation:marquee 25s linear infinite;}
+.marquee-track span{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--black);font-weight:700;}
+.marquee-sep{color:rgba(0,0,0,0.35);}
+
+/* ── FEATURED GRID ── */
+.featured{padding:6rem 0;}
+.featured-intro{text-align:center;max-width:620px;margin:0 auto 4rem;}
+.featured-intro p{color:var(--cream);line-height:1.9;font-size:0.95rem;opacity:0.75;margin-top:1.2rem;}
+
+/* Desktop: Mosaic asymétrique */
+.featured-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:5px;
+}
+.featured-card{position:relative;overflow:hidden;cursor:pointer;}
+.featured-card:first-child{grid-row:1/3;}/* Grande image à gauche */
+.featured-card img{width:100%;height:100%;object-fit:cover;transition:transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);display:block;}
+.featured-card:hover img{transform:scale(1.08);}
+.featured-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.88) 0%,rgba(0,0,0,0.08) 55%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:1.6rem;transition:all 0.4s;}
+.featured-card-cat{font-size:0.62rem;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:0.4rem;}
+.featured-card-title{font-family:'Cinzel',serif;font-size:1.15rem;color:var(--cream);line-height:1.3;}
+.featured-card-link{display:inline-block;margin-top:0.6rem;font-size:0.68rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;text-decoration:none;opacity:0;transform:translateY(8px);transition:all 0.4s;}
+.featured-card:hover .featured-card-link{opacity:1;transform:translateY(0);}
+.featured-cta{text-align:center;margin-top:3.5rem;}
+.featured-cta a{display:inline-block;padding:1rem 3.5rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:0.78rem;letter-spacing:0.2em;text-transform:uppercase;transition:all 0.3s;}
+.featured-cta a:hover{background:var(--gold);color:var(--black);}
+
+/* ── STATS ── */
+.stats{background:var(--charcoal);border-top:1px solid rgba(201,168,76,0.15);border-bottom:1px solid rgba(201,168,76,0.15);padding:5rem 0;}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;text-align:center;}
+.stat-item{position:relative;}
+.stat-item:not(:last-child)::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);height:55%;width:1px;background:rgba(201,168,76,0.15);}
+.stat-number{font-family:'Cinzel',serif;font-size:3rem;font-weight:900;color:var(--gold);margin-bottom:0.5rem;}
+.stat-label{font-size:0.72rem;letter-spacing:0.25em;color:var(--gray);text-transform:uppercase;}
+
+/* ── WHY US ── */
+.why-us{padding:6rem 0;background:var(--dark);}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:4rem;}
+.why-card{text-align:center;padding:3rem 2rem;border:1px solid rgba(201,168,76,0.1);transition:all 0.4s;position:relative;overflow:hidden;}
+.why-card::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform 0.4s;}
+.why-card:hover{background:rgba(201,168,76,0.03);}
+.why-card:hover::before{transform:scaleX(1);}
+.why-icon{font-size:2.8rem;margin-bottom:1.4rem;display:block;}
+.why-title{font-family:'Cinzel',serif;font-size:0.95rem;color:var(--gold);margin-bottom:1.1rem;letter-spacing:0.15em;}
+.why-text{color:var(--cream);opacity:0.7;line-height:1.8;font-size:0.88rem;}
+
+/* ── TESTIMONIALS ── */
+.testimonials{padding:6rem 0;background:var(--charcoal);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:4rem;}
+.testimonial-card{padding:2.5rem;border:1px solid rgba(201,168,76,0.15);position:relative;}
+.testimonial-quote{font-size:3rem;color:var(--gold);opacity:0.3;line-height:0.5;margin-bottom:1.4rem;}
+.testimonial-text{color:var(--cream);opacity:0.8;line-height:1.8;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.02rem;margin-bottom:1.4rem;}
+.testimonial-author{font-size:0.72rem;letter-spacing:0.2em;color:var(--gold);text-transform:uppercase;}
+
+/* ── CTA BAND ── */
+.cta-band{padding:5.5rem 0;background:linear-gradient(135deg,rgba(201,168,76,0.08) 0%,transparent 50%,rgba(201,168,76,0.05) 100%);border-top:1px solid rgba(201,168,76,0.15);border-bottom:1px solid rgba(201,168,76,0.15);text-align:center;}
+.cta-band h2{font-family:'Cinzel',serif;font-size:2.3rem;color:var(--gold);margin-bottom:1rem;letter-spacing:0.15em;}
+.cta-band p{color:var(--cream);opacity:0.75;margin-bottom:2.5rem;font-size:1rem;}
+.cta-band a{display:inline-block;padding:1.1rem 3.5rem;background:var(--gold);color:var(--black);text-decoration:none;font-size:0.82rem;letter-spacing:0.2em;text-transform:uppercase;font-weight:700;transition:all 0.3s;}
+.cta-band a:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 15px 40px rgba(201,168,76,0.3);}
+
+/* ── RESPONSIVE HERO ── */
+@media(max-width:900px){
+  .hero h1{font-size:4.5rem;}
+  .hero-tagline{font-size:1.3rem;}
+  /* Tablette: 2 colonnes */
+  .featured-grid{
+    grid-template-columns:1fr 1fr;
+    grid-template-rows:320px 220px 220px;
+  }
+  .featured-card:first-child{grid-column:1/3;grid-row:1/2;height:320px;}
+  .featured-card{height:220px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1.5rem;}
+  .why-grid{grid-template-columns:1fr;}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .cta-band h2{font-size:1.8rem;}
+}
+
+@media(max-width:768px){
+  .hero h1{font-size:3.2rem;letter-spacing:0.12em;}
+  .hero-tagline{font-size:1.1rem;}
+  .hero-eyebrow{font-size:0.62rem;letter-spacing:0.28em;}
+  .hero-btn-primary,.hero-btn-secondary{padding:0.85rem 2rem;font-size:0.72rem;}
+  /* Mobile: colonne unique avec highlight grand en haut */
+  .featured-grid{
+    display:flex;
+    flex-direction:column;
+    gap:3px;
+  }
+  .featured-card{height:280px;}
+  .featured-card:first-child{height:340px;}
+  .featured-card-title{font-size:1rem;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);}
+  .stat-number{font-size:2.2rem;}
+  .why-card{padding:2rem 1.5rem;}
+  .testimonial-card{padding:1.8rem 1.5rem;}
+  .cta-band{padding:4rem 1rem;}
+  .cta-band h2{font-size:1.5rem;}
+  .cta-band a{padding:0.9rem 2.5rem;}
+}
+
+@media(max-width:480px){
+  .hero h1{font-size:2.5rem;letter-spacing:0.08em;}
+  .hero-tagline{font-size:0.95rem;}
+  .hero-actions{flex-direction:column;align-items:center;gap:0.8rem;}
+  .hero-btn-primary,.hero-btn-secondary{width:80%;text-align:center;}
+  .featured-card{height:240px;}
+  .featured-card:first-child{height:300px;}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:1rem;}
+  .stat-number{font-size:1.9rem;}
+  .stat-label{font-size:0.65rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="navbar">
+  <a href="index.html" class="logo"><img src="logo.png" alt="DéDégné" class="logo-img"></a>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html" class="active">Accueil</a></li>
+    <li><a href="galerie.html">Galerie</a></li>
+    <li><a href="boutique.html">Boutique</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">À Propos</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="cart-btn" onclick="openCart()">Panier <span class="cart-count">0</span></button>
+    <button class="admin-btn" onclick="adminLogin()">Admin</button>
+  </div>
+
+  <button class="mobile-menu-btn" id="menuBtn" onclick="toggleMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="nav-overlay" id="navOverlay" onclick="closeMobileMenu()"></div>
+
+<!-- ═══ WHATSAPP ═══ -->
+<a href="https://wa.me/93264411" target="_blank" class="whatsapp-btn" title="WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.828.737 5.482 2.023 7.781L0 32l8.438-2.016A15.915 15.915 0 0016 32c8.836 0 16-7.164 16-16S24.836 0 16 0zm0 29.333c-2.547 0-4.957-.715-7.021-1.953l-.5-.302-5.188 1.239 1.25-4.896-.334-.521A13.258 13.258 0 012.667 16c0-7.364 5.969-13.333 13.333-13.333S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.302-9.698c-.396-.198-2.354-1.156-2.719-1.292-.365-.135-.63-.198-.896.198-.266.396-1.031 1.292-1.266 1.558-.234.266-.469.302-.865.104-.396-.198-1.677-.615-3.198-1.969-1.177-1.052-1.974-2.354-2.208-2.75-.234-.396-.026-.609.177-.802.177-.177.396-.469.594-.698.198-.234.266-.396.396-.661.135-.266.073-.5-.026-.698-.104-.198-.896-2.156-1.229-2.953-.323-.781-.656-.677-.896-.677-.234 0-.5-.026-.766-.026s-.698.104-1.063.5c-.365.396-1.396 1.365-1.396 3.323s1.427 3.854 1.625 4.115c.198.266 2.813 4.302 6.823 6.031.953.411 1.698.656 2.281.844.958.302 1.833.26 2.521.156.771-.115 2.354-.958 2.688-1.885.333-.927.333-1.719.234-1.885-.104-.177-.365-.281-.766-.479z"/></svg>
+</a>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide hero-slide-1 active"></div>
+    <div class="hero-slide hero-slide-2"></div>
+    <div class="hero-slide hero-slide-3"></div>
+    <div class="hero-slide hero-slide-4"></div>
+    <div class="hero-slide hero-slide-5"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span>✦ Maison de Haute Couture — Lomé, Togo ✦</span></p>
+    <h1>DEDEGNE</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">L'élégance africaine à son apogée</p>
+    <div class="hero-actions">
+      <a href="boutique.html" class="hero-btn-primary">Découvrir la Boutique</a>
+      <a href="galerie.html" class="hero-btn-secondary">Voir la Galerie</a>
+    </div>
+  </div>
+  <div class="hero-indicators">
+    <div class="hero-indicator active" onclick="goToSlide(0)"></div>
+    <div class="hero-indicator" onclick="goToSlide(1)"></div>
+    <div class="hero-indicator" onclick="goToSlide(2)"></div>
+    <div class="hero-indicator" onclick="goToSlide(3)"></div>
+    <div class="hero-indicator" onclick="goToSlide(4)"></div>
+  </div>
+  <div class="hero-scroll"><span>Défiler</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- ═══ MARQUEE ═══ -->
+<div class="marquee-band">
+  <div class="marquee-track">
+    <span>Haute Couture Africaine</span><span class="marquee-sep"> ✦ </span>
+    <span>Robes de Mariée</span><span class="marquee-sep"> ✦ </span>
+    <span>Tissus Kente Premium</span><span class="marquee-sep"> ✦ </span>
+    <span>Sur Mesure Exclusif</span><span class="marquee-sep"> ✦ </span>
+    <span>Lomé, Togo</span><span class="marquee-sep"> ✦ </span>
+    <span>Ensembles Élégants</span><span class="marquee-sep"> ✦ </span>
+    <span>Bogolan & Shweshwe</span><span class="marquee-sep"> ✦ </span>
+    <span>Artisanat d'Excellence</span><span class="marquee-sep"> ✦ </span>
+    <span>Haute Couture Africaine</span><span class="marquee-sep"> ✦ </span>
+    <span>Robes de Mariée</span><span class="marquee-sep"> ✦ </span>
+    <span>Tissus Kente Premium</span><span class="marquee-sep"> ✦ </span>
+    <span>Sur Mesure Exclusif</span><span class="marquee-sep"> ✦ </span>
+    <span>Lomé, Togo</span><span class="marquee-sep"> ✦ </span>
+    <span>Ensembles Élégants</span><span class="marquee-sep"> ✦ </span>
+    <span>Bogolan & Shweshwe</span><span class="marquee-sep"> ✦ </span>
+    <span>Artisanat d'Excellence</span><span class="marquee-sep"> ✦ </span>
+  </div>
+</div>
+
+<!-- ═══ FEATURED — GRILLE PHOTOS AMÉLIORÉE ═══ -->
+<section class="featured">
+  <div class="container">
+    <div class="featured-intro">
+      <h2 class="section-title">Nos Créations</h2>
+      <p class="section-subtitle">Sélection de la Maison</p>
+      <p>Chaque pièce DEDEGNE est une œuvre d'art, tissée dans la tradition africaine et façonnée par l'excellence artisanale de nos couturières.</p>
+    </div>
+
+    <!-- Grille mosaïque : grande image à gauche + 4 petites à droite -->
+    <div class="featured-grid">
+      <!-- Grande carte (occupe les 2 rangées à gauche) -->
+      <div class="featured-card">
+        <img src="Royal_African_Wedding_Gown___Gold___Black_African_Couture_Dress.jpg" alt="Robe de Mariée Royale" loading="lazy">
+        <div class="featured-card-overlay">
+          <div class="featured-card-cat">Collection Mariage</div>
+          <div class="featured-card-title">Robe de Mariée Royale</div>
+          <a href="boutique.html" class="featured-card-link">Voir en boutique →</a>
+        </div>
+      </div>
+      <!-- Petites cartes -->
+      <div class="featured-card">
+        <img src="Stunning_Shweshwe_Design.jpg" alt="Design Shweshwe" loading="lazy">
+        <div class="featured-card-overlay">
+          <div class="featured-card-cat">Haute Couture</div>
+          <div class="featured-card-title">Design Shweshwe Élégant</div>
+          <a href="boutique.html" class="featured-card-link">Voir en boutique →</a>
+        </div>
+      </div>
+      <div class="featured-card">
+        <img src="elegant_African_party_dress__1_.jpg" alt="Robe de Soirée" loading="lazy">
+        <div class="featured-card-overlay">
+          <div class="featured-card-cat">Collection Soirée</div>
+          <div class="featured-card-title">Robe de Soirée Africaine</div>
+          <a href="boutique.html" class="featured-card-link">Voir en boutique →</a>
+        </div>
+      </div>
+      <div class="featured-card">
+        <img src="Latest_Kente_cloth_for_wedding.jpg" alt="Kente Mariage" loading="lazy">
+        <div class="featured-card-overlay">
+          <div class="featured-card-cat">Tissus Kente</div>
+          <div class="featured-card-title">Kente Premium Mariage</div>
+          <a href="boutique.html" class="featured-card-link">Voir en boutique →</a>
+        </div>
+      </div>
+      <div class="featured-card">
+        <img src="téléchargement__1_.jpg" alt="Ensemble Bleu Royal" loading="lazy">
+        <div class="featured-card-overlay">
+          <div class="featured-card-cat">Ensembles</div>
+          <div class="featured-card-title">Ensemble Bleu Royal</div>
+          <a href="boutique.html" class="featured-card-link">Voir en boutique →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-cta">
+      <a href="galerie.html">Explorer toute la Collection →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STATS ═══ -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Créations Réalisées</div></div>
+      <div class="stat-item"><div class="stat-number">8</div><div class="stat-label">Années d'Excellence</div></div>
+      <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Sur Mesure</div></div>
+      <div class="stat-item"><div class="stat-number">★ 5</div><div class="stat-label">Satisfaction Client</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY US ═══ -->
+<section class="why-us">
+  <div class="container">
+    <h2 class="section-title">Pourquoi DEDEGNE</h2>
+    <p class="section-subtitle">Notre Engagement</p>
+    <div class="why-grid">
+      <div class="why-card"><span class="why-icon">✂️</span><div class="why-title">Artisanat d'Excellence</div><p class="why-text">Chaque couture est réalisée à la main par nos artisanes expertes, garantissant une finition irréprochable.</p></div>
+      <div class="why-card"><span class="why-icon">🌍</span><div class="why-title">Authenticité Africaine</div><p class="why-text">Nous puisons dans les riches traditions textiles — Kente, Bogolan, Shweshwe — pour des pièces authentiques et modernes.</p></div>
+      <div class="why-card"><span class="why-icon">💎</span><div class="why-title">Sur Mesure Exclusif</div><p class="why-text">Chaque création est unique et personnalisée selon vos mesures et vos désirs, une tenue qui vous appartient entièrement.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title">Ils Nous Font Confiance</h2>
+    <p class="section-subtitle">Témoignages</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="testimonial-quote">"</div><p class="testimonial-text">Ma robe de mariée était absolument magnifique. DEDEGNE a su capturer exactement ce que je voulais — tradition et modernité à la fois.</p><div class="testimonial-author">— Akosua M., Lomé</div></div>
+      <div class="testimonial-card"><div class="testimonial-quote">"</div><p class="testimonial-text">Service impeccable, qualité extraordinaire. Notre tenue de cérémonie a fait l'admiration de tous les invités. Je recommande vivement.</p><div class="testimonial-author">— Kofi & Ama A., Accra</div></div>
+      <div class="testimonial-card"><div class="testimonial-quote">"</div><p class="testimonial-text">Des couturières talentueuses et à l'écoute. Le tissu kente choisi était d'une qualité exceptionnelle. DEDEGNE, c'est le top !</p><div class="testimonial-author">— Fatou D., Abidjan</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-band">
+  <div class="container">
+    <h2>Prête pour votre tenue de rêve ?</h2>
+    <p>Contactez-nous pour une consultation personnalisée et sur mesure</p>
+    <a href="https://wa.me/93264411" target="_blank">Commander via WhatsApp</a>
+  </div>
+</section>
+
+<!-- ═══ TÉMOIGNAGES ═══ -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="section-title">Avis Clients</h2>
+    <p class="section-subtitle">Ce que disent nos clientes</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Ma robe de mariée était absolument magnifique. Toutes mes invitées étaient émerveillées. Le travail est précis, élégant et livré dans les délais. Je recommande vivement DéDégné !"</p>
+        <div class="testimonial-author">— Akosua M., Lomé</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"J'ai commandé un ensemble sur mesure pour le baptême de mon fils. La qualité du tissu et de la couture est exceptionnelle. Le service WhatsApp est très pratique et rapide !"</p>
+        <div class="testimonial-author">— Adjoavi K., Lomé</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"DéDégné a créé des tenues pour toute ma famille pour notre mariage traditionnel. Tout était parfait, les couleurs, les coupes, les finitions. Une vraie professionnelle !"</p>
+        <div class="testimonial-author">— Ama D., Kpalimé</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="container">
+    <a href="index.html" class="logo"><img src="logo.png" alt="DéDégné" class="logo-img"></a>
+    <div class="footer-links">
+      <a href="galerie.html">Galerie</a>
+      <a href="boutique.html">Boutique</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">À Propos</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p>© 2026 DEDEGNE — Haute Couture Africaine | Lomé, Togo</p>
+  </div>
+</footer>
+
+<!-- ═══ MODAL PANIER ═══ -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeCart()">×</button>
+    <h2 style="color:var(--gold);text-align:center;margin-bottom:2rem;">Votre Panier</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal">Total: 0 CFA</div>
+    <button class="checkout-btn" onclick="checkout()">🛒 Commander via WhatsApp</button>
+  </div>
+</div>
+<div class="notification" id="notification"></div>
+
+<script src="app.js"></script>
+<script>
+/* ── Navbar scroll ── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+/* ── Mobile menu ── */
+function toggleMobileMenu() {
+  const btn     = document.getElementById('menuBtn');
+  const links   = document.getElementById('navLinks');
+  const overlay = document.getElementById('navOverlay');
+  const open    = !links.classList.contains('mobile-active');
+  btn.classList.toggle('open', open);
+  links.classList.toggle('mobile-active', open);
+  overlay.classList.toggle('active', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+function closeMobileMenu() {
+  document.getElementById('menuBtn').classList.remove('open');
+  document.getElementById('navLinks').classList.remove('mobile-active');
+  document.getElementById('navOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+/* Close menu when a nav link is clicked */
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', closeMobileMenu);
+});
+
+/* ── Hero slideshow ── */
+let currentSlide = 0;
+const slides     = document.querySelectorAll('.hero-slide');
+const indicators = document.querySelectorAll('.hero-indicator');
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  indicators[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  indicators[currentSlide].classList.add('active');
+}
+setInterval(() => goToSlide((currentSlide + 1) % slides.length), 5000);
+</script>
+</body>
+</html>
